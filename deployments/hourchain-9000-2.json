@@ -1,0 +1,14 @@
+{
+  "chainId": "hour_9000-2",
+  "evmChainId": 9000,
+  "SafeL2": "0xF94032E010572fa02DB9835F329aA0A5a16B36bd",
+  "SafeProxyFactory": "0xbf9f3840a4c0bce3f54b03e8b0e9630a1506fe5a",
+  "CompatibilityFallbackHandler": "0x652ef8fd1cf6d2028b6cc627ac43cb1f457e4fad",
+  "bridgeAdminSafe": "0xf20e51Df39a5426160802a54C87E09CE0eBa35f0",
+  "bridgeAdminOwners": [
+    "0x1e3099CdACFC8ecF0Dda292436bf4e64A71Fa273",
+    "0x4DdAb8e29554e8EDE28fE659cf3E6e18871907bC",
+    "0xC7116155148c9591E02e05e3b45FC8f00757B28a"
+  ],
+  "bridgeAdminThreshold": 2
+}
