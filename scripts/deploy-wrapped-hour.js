@@ -33,8 +33,9 @@ async function main() {
   console.log("Signers:", BRIDGE_SIGNERS);
   console.log("Threshold:", THRESHOLD.toString());
 
+  // BRIDGE_SIGNERS is a {name: address} map; the constructor takes address[].
   const wrapped = await ethers.deployContract("WrappedHour", [
-    BRIDGE_SIGNERS,
+    Object.values(BRIDGE_SIGNERS),
     THRESHOLD,
     bridgeAdmin,
   ]);

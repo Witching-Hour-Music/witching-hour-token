@@ -10,5 +10,12 @@
     "0x4DdAb8e29554e8EDE28fE659cf3E6e18871907bC",
     "0xC7116155148c9591E02e05e3b45FC8f00757B28a"
   ],
-  "bridgeAdminThreshold": 2
+  "bridgeAdminThreshold": 2,
+  "WrappedHour": "0xa2B74BfAf37DCCbd91926CB9969537A4F9D16A1B",
+  "bridgeSigners": {
+    "hour-bridge-signer-1 (CDP)": "0x565aa09A395dFA73132A09327E2D824EE9B527a1",
+    "hour-bridge-signer-2 (Bitwarden)": "0x117fE908BF63dcfF00c4Fc6E138537243571a4C1",
+    "hour-bridge-signer-3 (Bitwarden)": "0x1e3099CdACFC8ecF0Dda292436bf4e64A71Fa273"
+  },
+  "bridgeThreshold": 2
 }

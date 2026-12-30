@@ -41,7 +41,7 @@ async function main() {
 
   const vault = await ethers.deployContract("HourBridgeVault", [
     hourToken,
-    BRIDGE_SIGNERS,
+    Object.values(BRIDGE_SIGNERS),
     THRESHOLD,
     bridgeAdmin,
   ]);
