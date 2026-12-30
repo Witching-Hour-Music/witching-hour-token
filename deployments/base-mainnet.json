@@ -1,0 +1,20 @@
+{
+  "chain": "base-mainnet",
+  "chainId": 8453,
+  "HourToken": "0xFC1c0FFF99845676A588CE21c28C4859F3035866",
+  "bridgeAdminSafe": "0xFa604Ec18bb418FA965D3B4B1a8B892f1EDaB048",
+  "bridgeAdminOwners": ["0x1e3099CdACFC8ecF0Dda292436bf4e64A71Fa273", "0x4DdAb8e29554e8EDE28fE659cf3E6e18871907bC", "0xC7116155148c9591E02e05e3b45FC8f00757B28a"],
+  "bridgeAdminThreshold": 2,
+  "HourBridgeVault": "0xe5355814D60A074B4bAF20d02A1252BDfd6e5C97",
+  "bridgeSigners": ["0x565aa09A395dFA73132A09327E2D824EE9B527a1", "0x117fE908BF63dcfF00c4Fc6E138537243571a4C1", "0x1e3099CdACFC8ecF0Dda292436bf4e64A71Fa273"],
+  "bridgeThreshold": 2,
+  "vaultFeeExempt": true,
+  "deprecated": {
+    "HourBridgeVault_2026_10_13": "0x2AcB172E1D3335B059a438Ea9060565aFcE76140 (owner = CREATE2 deployer proxy, so signers can never be rotated; empty; do not use)"
+  },
+  "txs": {
+    "safe": "0xc6b8f0677890ce4d024f490f4ff5531238e6733c762a32a517b73495befaab28",
+    "vault": "0xfa11428690852f4743c1fede928444ca752952a7a0bbd437099d7c94a50a6f1e",
+    "feeExempt": "0xb6124264a6d9779c16ed52dfce0dd8f8c60d9d39b3e0b8fdebec0f0e8c7e7b55"
+  }
+}
