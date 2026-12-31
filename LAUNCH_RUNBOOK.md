@@ -5,6 +5,16 @@ This document is the operational sequence for launching `hOUR` on Base.
 It is not marketing copy.
 It is the record of what must be true before launch, what happens during launch, and what changes are permitted after launch.
 
+## Current status (read before using this checklist)
+
+As of the records in [`deployments/base-mainnet.json`](deployments/base-mainnet.json) and live Base reads:
+
+- Token owner is the 2-of-3 Base Safe `0xFa604Ec18bb418FA965D3B4B1a8B892f1EDaB048`, not the original deployer EOA.
+- `tradingEnabled` is still `false`.
+- Liquidity has not been added.
+
+A later draft plan lives in [`docs/hour-lp-plan.md`](docs/hour-lp-plan.md). That plan is not a record of executed trades. The checklist below is the earlier launch sequence and still contains pre-Safe custody notes in later sections.
+
 ## Execution Order
 
 Use this as the working checklist. Do not skip steps.
@@ -63,11 +73,11 @@ Use this as the working checklist. Do not skip steps.
 
 ## Custody
 
-- Owner wallet: `0x52864a2EabcBa4E8421e541c8E0Ca74c55724732`
-- Custody decision: keep single EOA through launch completion, then migrate to multisig
+- Current token owner: `0xFa604Ec18bb418FA965D3B4B1a8B892f1EDaB048` (2-of-3 Base Safe; see `deployments/base-mainnet.json`)
+- Original deployer / former owner: `0x52864a2EabcBa4E8421e541c8E0Ca74c55724732`
 - Liquidity wallet: `0xA327c87770893178144C422511cfaC682c926C6A`
 - Reward wallet: `0x8AF9F8d7f71f0625794544DC3aaF36d2c75b60F0`
-- Treasury wallet: use liquidity wallet temporarily unless separated later
+- Treasury: `deployments/base-mainnet.json` records the Safe treasury balance and the remaining float wallet. Confirm live balances before any launch step.
 
 ### Owner Power Rule
 

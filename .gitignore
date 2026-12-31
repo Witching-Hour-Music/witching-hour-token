@@ -7,7 +7,7 @@
 # pnpm deploy output
 /bundle
 
-# Hardhat Build Artifacts
+# Hardhat build artifacts
 /artifacts
 
 # Hardhat compilation (v2) support directory
@@ -18,11 +18,30 @@
 
 # Hardhat coverage reports
 /coverage
+/coverage.json
 
 # Local secrets
 .env
 .env.*
 !.env.example
+*.key
+*.pem
+*.p12
+*.secret
+
+# Relayer / airdrop local output
+/deployments/airdrops.jsonl
+
+# Logs and OS junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+*.swp
 
 # Misc local/generated files
 /hardhat

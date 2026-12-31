@@ -1,98 +1,91 @@
-# Witching Hour Token
+# hOUR token (`witching-hour-token`)
 
-`hOUR` is the token layer for the Witching Hour ecosystem on Base.
+This repository holds the Base `hOUR` ERC-20, the HOUR ↔ hOUR Chain bridge contracts, a draft royalty-settlement contract, Hardhat tests, deployment records, and a small JavaScript integration package. It is part of the hOUR Chain project family from Witching Hour Music: open-source creator-rights, provenance, approvals, and settlement tooling for music and creative work.
 
-It is the on-chain signal behind the project’s identity, access, future app hooks, and broader economy. The contract is live, verified, and intentionally held in a pre-launch configuration while the app and launch flow are finalized.
+`hOUR` is a deployed Base token with a fixed supply. Trading is currently disabled. The contracts in this repo do not implement the full hOUR Chain time-recording, rights-approval, or settlement workflow.
+
+## What works today
+
+- `HourToken` is deployed and source-verified on Base (`chainId` 8453).
+- Hardhat tests cover `HourToken`, `HourBridgeVault`, `WrappedHour`, and the draft `RoyaltySettlement` contract.
+- `HourBridgeVault` (Base) and `WrappedHour` (hOUR Chain EVM, chain id 9000) implement a 2-of-3 signer lock/mint/burn bridge. Relayer scripts auto-confirm with one signer; a second confirmation is manual.
+- App-facing constants and a partial ABI live in `src/integration/hourToken.js`.
+- `createSocialFiSupportIntent` builds a reviewable support intent. It does not sign, approve, or send a transfer.
+- Read-only inspection of the live Base token is available via `npm run inspect:base`.
+
+Not claimed here: a public token sale, live trading, an independent audit, Filecoin storage, Solana consent, or a production hOUR Chain mainnet.
 
 ## Token
 
-- Name: `Witching Hour`
-- Symbol: `hOUR`
-- Network: `Base`
-- Chain ID: `8453`
-- Contract: `0xFC1c0FFF99845676A588CE21c28C4859F3035866`
-- BaseScan: `https://basescan.org/address/0xFC1c0FFF99845676A588CE21c28C4859F3035866#code`
+| | |
+|---|---|
+| Name | Witching Hour |
+| Symbol | `hOUR` |
+| Network | Base |
+| Chain ID | `8453` |
+| Contract | `0xFC1c0FFF99845676A588CE21c28C4859F3035866` |
+| BaseScan | https://basescan.org/address/0xFC1c0FFF99845676A588CE21c28C4859F3035866#code |
+| Supply | `21,369,777` (18 decimals) |
 
-## Supply
+Recorded deployment addresses and transaction hashes are in [`deployments/base-mainnet.json`](deployments/base-mainnet.json) and [`deployments/hourchain-9000-2.json`](deployments/hourchain-9000-2.json).
 
-- Fixed supply: `21,369,777 hOUR`
-- Decimals: `18`
-- Contract verified on BaseScan
+## Current status
 
-## Current Launch State
+Live Base reads and the deployment records agree on the following:
 
-- deployed
-- verified
-- liquidity not added yet
-- trading not enabled yet
-- owner still active
+- Source verified on BaseScan.
+- `tradingEnabled` is `false`. Transfers between non-exempt wallets revert until the owner calls `enableTrading()`.
+- Token owner is the 2-of-3 Base Safe `0xFa604Ec18bb418FA965D3B4B1a8B892f1EDaB048`.
+- Fees remain owner-controlled: burn `2`, liquidity `3`, reward `2`.
+- Witching-hour window is `0`–`0`.
+- Liquidity has not been added. Trading has not been enabled.
 
-## Ecosystem Role
+`src/integration/hourToken.js` still lists the original deployer as `owner`. Treat on-chain `owner()` and [`deployments/base-mainnet.json`](deployments/base-mainnet.json) as the current custody record. See [`INTEGRATION.md`](INTEGRATION.md).
 
-The token repo sits alongside:
+`RoyaltySettlement` is a draft, unaudited implementation. Do not deploy it against live funds without a security review.
 
-- `witching-hour`: the main website and public-facing brand surface
-- `witching-hour-live`: the live capture and session control stack
-- `witching-hour-token`: the token contract and app integration package
+## Related repositories
 
-`hOUR` is intended to support future app experiences, community identity, and on-chain coordination around the wider Witching Hour project.
+- Protocol: [hOUR-Chain](https://github.com/witchinghourartcollective/hOUR-Chain)
+- Filecoin evidence: [hour-chain-filecoin](https://github.com/witchinghourartcollective/hour-chain-filecoin)
+- Solana consent kit: [hour-chain-solana](https://github.com/witchinghourartcollective/hour-chain-solana)
+- This token and bridge repo: [witching-hour-token](https://github.com/Witching-Hour-Music/witching-hour-token)
 
-## What This Repo Contains
+## Install, build, and test
 
-- the deployed `HourToken` contract
-- deployment and verification tooling
-- a read-only inspection script for live contract state
-- app-ready integration constants and ABI exports
+Requires Node.js 22 or later. The lockfile is committed; CI uses Node.js 24.
 
-## App Integration
+```bash
+npm ci
+npm run compile
+npm test
+```
 
-Use these files when handing the token to an app team or another package:
+`npm test` runs the Hardhat contract tests and the SocialFi intent test.
 
-- `INTEGRATION.md`
-- `src/integration/hourToken.js`
-- `.env.example`
-
-These files provide the deployed address, Base chain config, token metadata, and the app-facing ABI without requiring the app to dig through Hardhat internals.
-
-## Current Admin / Risk Notes
-
-The contract is deliberately not in a final post-launch state:
-
-- `tradingEnabled` is currently `false`
-- the owner can still enable trading
-- fee settings remain owner-controlled
-- witching-hour settings remain owner-controlled
-
-That is intentional while launch sequencing is still being finalized.
-
-The repo now exports `hOUR` metadata from `src/integration/hourToken.js` so the app can consume the same address, chain, and ABI values without a second hardcoded copy.
-
-## Live Values
-
-Confirmed on-chain:
-
-- owner: `0x52864a2EabcBa4E8421e541c8E0Ca74c55724732`
-- liquidity wallet: `0xA327c87770893178144C422511cfaC682c926C6A`
-- reward wallet: `0x8AF9F8d7f71f0625794544DC3aaF36d2c75b60F0`
-- burn fee: `2`
-- liquidity fee: `3`
-- reward fee: `2`
-- witching start: `0`
-- witching end: `0`
-
-## Operational Commands
-
-Inspect the live Base deployment:
+Inspect the live Base deployment (read-only; uses public Base RPC unless `BASE_RPC_URL` is set):
 
 ```bash
 npm run inspect:base
 ```
 
-## Links
+Copy [`.env.example`](.env.example) to `.env` only when you need deployment, verification, or relayer keys. Never commit `.env` or private keys.
 
-- BaseScan: `https://basescan.org/address/0xFC1c0FFF99845676A588CE21c28C4859F3035866#code`
-- GitHub: `https://github.com/witchinghourartcollective/witching-hour-token`
+## Repository layout
 
-## SocialFi creator community
+- `contracts/` — Solidity sources
+- `test/` — Hardhat and Node tests
+- `scripts/` — deploy, inspect, airdrop, Safe, and bridge relayer tooling
+- `src/integration/` — app-facing token constants, ABI, and SocialFi intent helper
+- `deployments/` — recorded addresses and transaction hashes
+- `docs/` — SocialFi boundary and a draft liquidity-pool plan
 
-SocialFi support requests bind a creator work and event to the existing Base hOUR asset without sending funds or assigning rights. See [SocialFi support boundary](docs/SOCIALFI.md) and `src/integration/socialfi.js`.
+Operational launch notes are in [`LAUNCH_RUNBOOK.md`](LAUNCH_RUNBOOK.md). The liquidity-pool plan in [`docs/hour-lp-plan.md`](docs/hour-lp-plan.md) is a draft; it is not a record of executed trades.
+
+## License
+
+No `LICENSE` file is present. `package.json` currently says `ISC`, and the Solidity sources use `SPDX-License-Identifier: MIT`. Those two declarations do not match, so this repository should not be treated as having a settled open-source license until the owner records one.
+
+## Security
+
+See [`SECURITY.md`](SECURITY.md). Report vulnerabilities privately. Do not open a public issue for key material, signer custody, or unpatched fund-moving bugs.
