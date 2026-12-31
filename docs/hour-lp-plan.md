@@ -26,7 +26,7 @@ Airdrop HOUR to real fans with `scripts/airdrop-hour.mjs` (owner is fee-exempt, 
 trading off): Plug n Play buyers, stream regulars, Zora collectors. Start with 111 (Neophyte) each.
 Gas: ~0.0000014 ETH per send; the owner has ~0.000014 ETH (≈20 sends), so top up ~$1 of ETH first.
 
-### 2. Make the owner safe: ownership DONE 2026-12-31; treasury move still open
+### 2. Make the owner safe: DONE 2026-12-31 (Safe owns HOUR; 20,364,893 HOUR in the Safe, 1,000,000 float)
 One hot key controls supply, fees and exemptions. Move it under the 2-of-3 Base Safe that already
 owns the bridge vault:
 - `transferOwnership(0xFa604Ec18bb418FA965D3B4B1a8B892f1EDaB048)` (owner tx, ~0.0000003 ETH)
@@ -39,7 +39,11 @@ After this, fee/exemption changes need 2 of 3 Safe owners, and the `.env` key ho
 - Publish the treasury plan: how much is locked, for how long, what the float is for.
 - `enableTrading()`: **irreversible**, so it goes last, right before the pool opens.
 
-### 4. Seed a small pool (after counsel)
+### 4. Seed the pool (after counsel): owner chose SINGLE-SIDED HOUR
+Uniswap v3 HOUR/USDC position holding only HOUR, in a range from the start price upward, funded from the
+1,000,000 float. No USDC needed; buyers' USDC fills it. Gas only. Needs trading enabled (or the pool exempt) first.
+
+Original two-sided notes:
 - Venue: Uniswap v3 on Base (or Aerodrome), pair **HOUR/USDC**.
 - Size: $200–$500 USDC plus the matching HOUR. The ratio sets the starting price, e.g. $300 USDC +
   300,000 HOUR → $0.001 per HOUR (FDV ≈ $21k). Pick the price deliberately; it anchors everything.
