@@ -8,7 +8,7 @@ that exact step (amounts included). Nothing here has been run.
 | | |
 |---|---|
 | Token | `0xFC1c0FFF99845676A588CE21c28C4859F3035866` (Base), 21,369,777 supply, 18 decimals |
-| Owner | `0x52864a2EabcBa4E8421e541c8E0Ca74c55724732`: a single hot key in `.env`; holds 21,364,893 (99.98%) |
+| Owner | **2-of-3 Base Safe `0xFa604Ec18bb418FA965D3B4B1a8B892f1EDaB048`** since 2026-12-31 (tx `0x1572fdf5…69b3`). The old owner key `0x5286…4732` (`.env`) still holds 21,364,893 HOUR (99.98%) and stays fee-exempt. |
 | Trading | **off**: transfers between non-exempt wallets revert ("Trading not live"). `enableTrading()` is **one-way**. |
 | Tax | 7% on non-exempt transfers: 2% burn, 3% to liquidity wallet `0xA327…6C6A`, 2% to reward wallet. Owner can set up to 10% total at any time. |
 | Exempt | owner, liquidity wallet, reward wallet, the token itself, bridge vault `0xe535…5C97` |
@@ -26,7 +26,7 @@ Airdrop HOUR to real fans with `scripts/airdrop-hour.mjs` (owner is fee-exempt, 
 trading off): Plug n Play buyers, stream regulars, Zora collectors. Start with 111 (Neophyte) each.
 Gas: ~0.0000014 ETH per send; the owner has ~0.000014 ETH (≈20 sends), so top up ~$1 of ETH first.
 
-### 2. Make the owner safe (strongly recommended, before anything public)
+### 2. Make the owner safe: ownership DONE 2026-12-31; treasury move still open
 One hot key controls supply, fees and exemptions. Move it under the 2-of-3 Base Safe that already
 owns the bridge vault:
 - `transferOwnership(0xFa604Ec18bb418FA965D3B4B1a8B892f1EDaB048)` (owner tx, ~0.0000003 ETH)

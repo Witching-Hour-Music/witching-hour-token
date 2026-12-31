@@ -1,4 +1,4 @@
-// Send HOUR to fan wallets from the HOUR owner (fee-exempt, so it works while trading is still off).
+// Send HOUR to fan wallets from the treasury float wallet (fee-exempt, so it works while trading is off).
 //
 //   node scripts/airdrop-hour.mjs fans.txt                # dry run: validates and prints the plan
 //   node scripts/airdrop-hour.mjs fans.txt --execute      # sends, after the owner approved this exact plan
@@ -43,9 +43,9 @@ for (const [i, raw] of fs.readFileSync(file, "utf8").split("\n").entries()) {
 
 const account = privateKeyToAccount(process.env.PRIVATE_KEY);
 const pub = createPublicClient({ chain: base, transport: http(process.env.BASE_RPC_URL || "https://mainnet.base.org") });
-const owner = await pub.readContract({ address: HOUR, abi, functionName: "owner" });
-if (owner.toLowerCase() !== account.address.toLowerCase()) throw new Error("PRIVATE_KEY is not the HOUR owner");
-if (!(await pub.readContract({ address: HOUR, abi, functionName: "isFeeExempt", args: [account.address] }))) throw new Error("owner is not fee-exempt; sends would revert while trading is off");
+// Since 2026-12-31 the token's owner is the 2-of-3 Base Safe; the sender is the old owner key, which
+// stays fee-exempt (exemption is per address), so its sends work even while trading is off.
+if (!(await pub.readContract({ address: HOUR, abi, functionName: "isFeeExempt", args: [account.address] }))) throw new Error("sender is not fee-exempt; sends would revert while trading is off");
 
 const todo = plan.filter((p) => !p.skip);
 const total = todo.reduce((s, p) => s + parseUnits(p.amount, 18), 0n);
