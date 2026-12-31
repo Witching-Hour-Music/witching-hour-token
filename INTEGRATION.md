@@ -1,6 +1,8 @@
 # hOUR App Integration
 
-Use the tracked config in `src/integration/hourToken.js` when wiring this token into the app.
+Use the tracked config in `src/integration/hourToken.js` for the token address, Base chain config, metadata, and the app-facing ABI.
+
+Read live values from the contract when displaying custody, trading, fees, or balances. The JavaScript metadata can lag chain state.
 
 ## Deployment
 
@@ -11,17 +13,21 @@ Use the tracked config in `src/integration/hourToken.js` when wiring this token 
 
 ## Live contract state
 
+Confirmed from Base reads and [`deployments/base-mainnet.json`](deployments/base-mainnet.json):
+
 - Name: `Witching Hour`
 - Symbol: `hOUR`
 - Decimals: `18`
 - Total supply: `21,369,777 * 10^18`
-- Owner: `0x52864a2EabcBa4E8421e541c8E0Ca74c55724732`
+- Owner: `0xFa604Ec18bb418FA965D3B4B1a8B892f1EDaB048` (2-of-3 Base Safe)
 - Trading enabled: `false`
 - Burn fee: `2`
 - Liquidity fee: `3`
 - Reward fee: `2`
 - Witching start: `0`
 - Witching end: `0`
+
+`src/integration/hourToken.js` still records the original deployer (`0x52864a2EabcBa4E8421e541c8E0Ca74c55724732`) in `HOUR_TOKEN_METADATA.owner`. Apps should call `owner()` on the token.
 
 ## Constructor wallets
 
@@ -30,10 +36,9 @@ Use the tracked config in `src/integration/hourToken.js` when wiring this token 
 
 ## App notes
 
-- There is no liquidity yet.
+- There is no liquidity pool recorded in this repository.
 - `tradingEnabled` is currently `false`.
-- The deployer wallet currently holds the full supply.
-- The owner still controls trading activation, fees, fee exemptions, and witching hours.
+- The owner Safe controls trading activation, fees, fee exemptions, and witching hours.
 - Do not present this token as live-trading until liquidity exists and `enableTrading()` has been called.
 - Treat `src/integration/hourToken.js` as the canonical app-facing source of truth for address, chain, and ABI values.
 

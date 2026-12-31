@@ -17,6 +17,7 @@ export const HOUR_TOKEN_METADATA = {
   name: "Witching Hour",
   symbol: "hOUR",
   decimals: 18,
+  // Original deployer. Live owner() is the Base Safe in deployments/base-mainnet.json.
   owner: "0x52864a2EabcBa4E8421e541c8E0Ca74c55724732",
   liquidityWallet: "0xA327c87770893178144C422511cfaC682c926C6A",
   rewardWallet: "0x8AF9F8d7f71f0625794544DC3aaF36d2c75b60F0",
@@ -184,4 +185,4 @@ export const HOUR_TOKEN_ABI = [
   },
 ];
 
-export { createSocialFiSupportIntent } from './socialfi.js';
+export { createSocialFiSupportIntent } from "./socialfi.js";
